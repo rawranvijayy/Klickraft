@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { addons, care, priceCards } from "@/lib/content";
+import AddonList from "./AddonList";
 import { Split, d } from "./Split";
 
 export function Pricing() {
@@ -10,7 +11,7 @@ export function Pricing() {
           <Split text="Website packages with clear prices." />
           <p className="lead" data-reveal style={d(4)}>Pick the closest package and add extras if you need them. Prices are in INR, exclusive of GST.</p>
         </div>
-        <div className="price-grid">
+        <div className="price-grid" role="region" aria-label="Website packages, swipe for more" tabIndex={0}>
           {priceCards.map((p, i) => (
             <article key={p.name} className={`pcard${p.featured ? " feat" : ""}`} data-reveal style={d(i * 2)}>
               <header>
@@ -45,12 +46,8 @@ export function Extras() {
           <p className="lead" data-reveal style={d(3)}>Extras are charged on top of any package, and Care plans start when your free support ends.</p>
         </div>
         <div className="extras">
-          <div className="list" data-reveal>
-            {addons.map(([name, price]) => (
-              <div className="row" key={name}><span>{name}</span><span>{price}</span></div>
-            ))}
-          </div>
-          <div className="care">
+          <AddonList items={addons} />
+          <div className="care" role="region" aria-label="Care plans, swipe for more" tabIndex={0}>
             {care.map((c, i) => (
               <article key={c.name} className={`ccard${c.featured ? " feat" : ""}`} data-reveal style={d(i)}>
                 <h3>{c.name}</h3>

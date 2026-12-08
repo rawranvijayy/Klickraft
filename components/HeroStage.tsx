@@ -88,7 +88,7 @@ export default function HeroStage() {
   const lift = useTransform(scrollY, [0, 600], [0, reduce ? 0 : -70]);
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduce) return;
+    if (reduce || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);

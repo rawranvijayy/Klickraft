@@ -3,12 +3,12 @@ import { Split, d } from "./Split";
 type Tile = { title: string; text: string; big?: string; cls?: string; visual?: React.ReactNode };
 
 const why: Tile[] = [
-  { cls: "s3 tall dark-card", big: "24/7", title: "Your website is open when you’re not.", text: "Customers look you up in the evening, at weekends, on their phone. A professional site answers them every time, and gives them a reason to choose you." },
+  { cls: "s3 tall dark-card", big: "24/7", title: "Your website is open when you’re not.", text: "A customer searching at 10 pm on a Sunday should find your prices, your hours and a WhatsApp button, not a closed shop or an outdated page." },
   { cls: "s3", big: "24h", title: "A clear quote, fast.", text: "After a free discovery call you get fixed prices and a full quote within 24 hours. No guessing." },
   { cls: "s3", big: "9 steps", title: "You always know what’s next.", text: "One process for every project, with payment split 50, 30 and 20 along the way." },
   { cls: "s2", big: "Yours", title: "You own all of it.", text: "Design, content and full source code are handed over after the final payment." },
-  { cls: "s2", big: "1–3 months", title: "Support is included.", text: "Free support after launch, depending on your package." },
-  { cls: "s2", big: "Phone first", title: "Built for small screens.", text: "Every package is mobile responsive and comes with a WhatsApp button." },
+  { cls: "s2 hide-sm", big: "1–3 months", title: "Support is included.", text: "1 to 3 months of free support after launch, depending on your package." },
+  { cls: "s2 hide-sm", big: "Phone first", title: "Built for small screens.", text: "Every package is built mobile-first and includes a WhatsApp button, so a customer can message you in one tap." },
 ];
 
 const services: Tile[] = [
@@ -83,7 +83,7 @@ const services: Tile[] = [
     ),
   },
   {
-    cls: "s3 dark-card",
+    cls: "s3 dark-card hide-sm",
     title: "Kept safe and up to date.",
     text: "Care plans cover hosting checks, backups, security updates and edits, from ₹1,000 a month.",
     visual: (
@@ -117,7 +117,7 @@ export function Why() {
       <div className="wrap">
         <div className="head">
           <Split text="People search before they call." />
-          <p className="lead" data-reveal style={d(5)}>If your business is hard to find, or looks unfinished, they call someone else. A professional website fixes that.</p>
+          <p className="lead" data-reveal style={d(5)}>Customers check your website, your Google listing and your WhatsApp before they pick up the phone. We make sure all three tell the same professional story.</p>
         </div>
         <Tiles items={why} />
       </div>

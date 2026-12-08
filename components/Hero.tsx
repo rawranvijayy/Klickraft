@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import BrandGrid from "./BrandGrid";
 import HeroStage from "./HeroStage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -57,7 +58,7 @@ export default function Hero() {
   return (
     <section className="hero dark" id="top">
       <div className="aurora" aria-hidden="true"><i /></div>
-      <div className="grid" aria-hidden="true" />
+      <BrandGrid seed={7} />
       <div className="wrap hero-center" ref={scope}>
         <motion.h1 variants={container} initial="hidden" animate="show" aria-label={HEADLINE}>
           {HEADLINE.split(" ").map((w, i) => (
@@ -69,11 +70,11 @@ export default function Hero() {
           ))}
         </motion.h1>
         <motion.p className="lead" {...rise(0.55)}>
-          We don&apos;t sell website design. We give your business a professional presence online, so customers find you, trust you and get in touch.
+          We don&apos;t just design websites. We make your business easy to find, easy to trust and easy to contact, at a fixed price and with a quote in 24 hours.
         </motion.p>
         <motion.div className="cta" {...rise(0.7)}>
           <Link className="btn btn-lime" href="/contact">Get a free quote</Link>
-          <a className="btn btn-ghost" href="#process">See how it works</a>
+          <a className="btn btn-ghost hide-sm" href="#process">See how it works</a>
         </motion.div>
         <motion.div className="hero-stats" {...rise(0.85)}>
           {STATS.map((s, i) => (

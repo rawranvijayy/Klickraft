@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MobileMenu from "./MobileMenu";
 
 const links: [string, string][] = [
   ["Why us", "/#why"],
@@ -22,6 +23,7 @@ export default function Nav() {
           ))}
         </nav>
         <Link className="btn btn-lime btn-sm" href="/contact">Get a free quote</Link>
+        <MobileMenu links={links} />
       </div>
     </header>
   );

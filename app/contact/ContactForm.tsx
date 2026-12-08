@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useActionState } from "react";
 import { sendContact, type FormState } from "./actions";
 import { packages } from "@/lib/content";
@@ -54,6 +55,7 @@ export default function ContactForm() {
       <button className="btn btn-lime full" type="submit" disabled={pending}>
         {pending ? "Sending…" : "Send message"}
       </button>
+      <p className="form-note full">By sending this form you agree to our <Link href="/privacy">Privacy Policy</Link>. We use your details only to reply to you.</p>
     </form>
   );
 }

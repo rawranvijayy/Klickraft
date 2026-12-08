@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import MobileBar from "@/components/MobileBar";
 import WhatsApp from "@/components/WhatsApp";
 import { DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1120", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#0b1120", viewportFit: "cover", interactiveWidget: "resizes-content" };
 
 // Reveal styles apply only once script runs, so content is never hidden without JS.
 const JS_FLAG = "document.documentElement.classList.add('js')";
@@ -46,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <WhatsApp />
+        <MobileBar />
+        <SpeedInsights />
       </body>
     </html>
   );

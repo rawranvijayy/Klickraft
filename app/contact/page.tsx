@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BrandGrid from "@/components/BrandGrid";
 import { FooterBar } from "@/components/Closing";
 import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
@@ -27,7 +28,7 @@ export default function ContactPage() {
       <Nav />
       <main className="dark contact">
         <div className="aurora" aria-hidden="true"><i /></div>
-        <div className="grid" aria-hidden="true" />
+        <BrandGrid seed={13} />
         <div className="wrap contact-wrap">
           <div className="contact-intro">
             <Split as="h1" text="Let's talk about your business." />
