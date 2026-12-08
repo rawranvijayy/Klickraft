@@ -11,7 +11,7 @@ const HEADLINE = "Look professional online.";
 type Stat = { to: number; prefix?: string; suffix?: string; label: string };
 const STATS: Stat[] = [
   { to: 8000, prefix: "₹", label: "Starting price" },
-  { to: 24, suffix: "–48h", label: "Quote turnaround" },
+  { to: 24, suffix: "h", label: "Quote turnaround" },
   { to: 9, suffix: " steps", label: "From enquiry to launch" },
 ];
 

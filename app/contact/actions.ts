@@ -83,5 +83,5 @@ export async function sendContact(_prev: FormState, fd: FormData): Promise<FormS
     return fail("Couldn't send your message. Please try again.");
   }
 
-  return { ok: true, message: "Thanks! Your message is on its way — we'll reply within 24–48 hours." };
+  return { ok: true, message: "Thanks! Your message is on its way — we'll reply within 24 hours." };
 }

@@ -1,18 +1,36 @@
 "use client";
 import gsap from "gsap";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useRef, type PointerEvent } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TILT_SPRING = { stiffness: 110, damping: 18, mass: 0.6 };
 
-/** Sample product tiles: [name, price, crop of the shared bakery photo]. Sample content, not a real client. */
-const SAMPLE: [string, string, string][] = [
-  ["Country loaf", "₹120", "30% 20%"],
-  ["Milk bread", "₹90", "42% 52%"],
-  ["Sourdough", "₹180", "40% 82%"],
-  ["Rye loaf", "₹150", "62% 28%"],
+/** Sample products: [name, weight, price, crop of the shared bakery photo, quantity in cart]. Sample content, not a real client. */
+const SAMPLE: [string, string, string, string, number, string?][] = [
+  ["Country loaf", "400 g", "₹120", "62% 40%", 0, "/photos/country-loaf.png"],
+  ["Milk bread", "350 g", "₹90", "50% 50%", 2, "/photos/milk-bread.png"],
+  ["Sourdough", "500 g", "₹180", "50% 58%", 0, "/photos/sourdough.png"],
+  ["Rye loaf", "400 g", "₹150", "62% 28%", 0],
+  ["Pav, 6 pcs", "240 g", "₹60", "50% 50%", 0, "/photos/pav.png"],
 ];
+
+const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+  </svg>
+);
+const HeartIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+  </svg>
+);
+const CartIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 4h2l2.4 11h10.2L20 7H6.2" /><circle cx="9" cy="19.5" r="1.3" /><circle cx="17" cy="19.5" r="1.3" />
+  </svg>
+);
 
 type Card = { cls: string; mark: string; bg: string; title: string; text: string; depth: number; logo?: boolean };
 
@@ -120,23 +138,33 @@ export default function HeroStage() {
                 <span className="dots"><i /><i /><i /></span>
                 <span className="url">freshbakes.in</span>
               </div>
-              <div className="site-nav">
+              <div className="promo">Free delivery on orders above ₹499 · Order before 6 pm for next-morning delivery</div>
+              <div className="site-top">
                 <b>Fresh Bakes</b>
-                <span>Menu</span>
-                <span>About</span>
-                <span>Contact</span>
-                <i>Order</i>
+                <div className="search"><span className="scope">All</span><SearchIcon /><span>Search breads, cakes, cookies</span></div>
+                <span className="acct">Account</span>
+                <span className="acct"><HeartIcon />Saved</span>
+                <span className="cart"><CartIcon /><em>2</em><span>Cart</span></span>
+              </div>
+              <div className="cats">
+                <span className="on">Breads</span><span>Cakes</span><span>Pastries</span><span>Cookies</span><span>Gift boxes</span>
               </div>
               <div className="site-hero">
                 <div className="kb" />
                 <h4>Baked fresh, every morning.</h4>
-                <u>Order on WhatsApp</u>
+                <div className="hero-btns"><u className="shop">Shop now</u><u className="chat-btn">Order on WhatsApp</u></div>
               </div>
+              <div className="shop-head"><b>Fresh today</b><span>View all</span></div>
               <div className="site-tiles">
-                {SAMPLE.map(([name, price, pos]) => (
-                  <figure key={name}>
-                    <div className="t" style={{ backgroundPosition: pos }} />
-                    <figcaption><span>{name}</span><b>{price}</b></figcaption>
+                {SAMPLE.map(([name, weight, price, pos, qty, img], i) => (
+                  <figure key={name} className="pcell">
+                    <div className="t" style={{ backgroundPosition: pos }}>{img && <Image src={img} alt="" fill sizes="(min-width: 1200px) 210px, 40vw" style={{ objectFit: "cover", objectPosition: pos }} />}{i === 0 && <span className="tag">Baked today</span>}<span className="heart"><HeartIcon /></span></div>
+                    <span className="pname"><i className="veg" />{name}</span>
+                    <span className="pmeta">{weight}</span>
+                    <div className="prow">
+                      <b>{price}</b>
+                      {qty ? <span className="qty">– {qty} +</span> : <span className="add">Add</span>}
+                    </div>
                   </figure>
                 ))}
               </div>

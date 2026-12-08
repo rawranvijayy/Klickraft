@@ -6,3 +6,4 @@ next-env.d.ts
 .impeccable
 *.tsbuildinfo
 .taste-skill
+.next-test

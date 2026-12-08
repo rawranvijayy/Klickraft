@@ -4,7 +4,7 @@ type Tile = { title: string; text: string; big?: string; cls?: string; visual?: 
 
 const why: Tile[] = [
   { cls: "s3 tall dark-card", big: "24/7", title: "Your website is open when you’re not.", text: "Customers look you up in the evening, at weekends, on their phone. A professional site answers them every time, and gives them a reason to choose you." },
-  { cls: "s3", big: "24–48h", title: "A clear quote, fast.", text: "After a free discovery call you get fixed prices and a full quote within 24–48 hours. No guessing." },
+  { cls: "s3", big: "24h", title: "A clear quote, fast.", text: "After a free discovery call you get fixed prices and a full quote within 24 hours. No guessing." },
   { cls: "s3", big: "9 steps", title: "You always know what’s next.", text: "One process for every project, with payment split 50, 30 and 20 along the way." },
   { cls: "s2", big: "Yours", title: "You own all of it.", text: "Design, content and full source code are handed over after the final payment." },
   { cls: "s2", big: "1–3 months", title: "Support is included.", text: "Free support after launch, depending on your package." },
@@ -24,7 +24,18 @@ const services: Tile[] = [
       </div>
     ),
   },
-  { cls: "s2 dark-card", title: "Fast on every phone.", text: "Speed-optimised, responsive and tested across browsers before launch." },
+  {
+    cls: "s2 dark-card",
+    title: "Fast on every phone.",
+    text: "Speed-optimised, responsive and tested across browsers before launch.",
+    visual: (
+      <ul className="vis dk checks" aria-hidden="true" data-ui>
+        <li>Mobile friendly</li>
+        <li>Loads fast</li>
+        <li>Tested on Chrome, Safari, Edge</li>
+      </ul>
+    ),
+  },
   {
     cls: "s2",
     title: "Enquiries come straight to you.",
@@ -36,10 +47,53 @@ const services: Tile[] = [
       </div>
     ),
   },
-  { cls: "s2", title: "Sell and get paid online.", text: "Cart, Razorpay or PayU, order emails and an admin panel for up to 50 products." },
-  { cls: "s2", title: "Let customers book.", text: "Appointment and booking systems as an add-on, or a full custom web app." },
-  { cls: "s3", title: "Update it yourself.", text: "A blog or editable content section means you can change text and add posts without a developer." },
-  { cls: "s3 dark-card", title: "Kept safe and up to date.", text: "Care plans cover hosting checks, backups, security updates and edits, from ₹1,000 a month." },
+  {
+    cls: "s2",
+    title: "Sell and get paid online.",
+    text: "Cart, Razorpay or PayU, order emails and an admin panel for up to 50 products.",
+    visual: (
+      <div className="vis checkout" aria-hidden="true" data-ui>
+        <div className="co-row"><span>Order · 2 items</span><b>₹1,499</b></div>
+        <div className="co-pay"><i>UPI</i><i>Card</i><i>Net banking</i></div>
+        <u>Pay now</u>
+      </div>
+    ),
+  },
+  {
+    cls: "s2",
+    title: "Let customers book.",
+    text: "Appointment and booking systems as an add-on, or a full custom web app.",
+    visual: (
+      <div className="vis booking" aria-hidden="true" data-ui>
+        <div className="days"><span>Mon</span><span>Tue</span><span className="on">Wed</span><span>Thu</span><span>Fri</span></div>
+        <div className="slots"><i>10:00</i><i className="on">11:30</i><i>4:00</i></div>
+      </div>
+    ),
+  },
+  {
+    cls: "s3",
+    title: "Update it yourself.",
+    text: "A blog or editable content section means you can change text and add posts without a developer.",
+    visual: (
+      <div className="vis editor" aria-hidden="true" data-ui>
+        <div className="ed-bar"><b>B</b><i>I</i><span>Link</span><u>Publish</u></div>
+        <div className="ed-title">Today&apos;s special</div>
+        <div className="ed-lines"><s /><s /></div>
+      </div>
+    ),
+  },
+  {
+    cls: "s3 dark-card",
+    title: "Kept safe and up to date.",
+    text: "Care plans cover hosting checks, backups, security updates and edits, from ₹1,000 a month.",
+    visual: (
+      <div className="vis dk toggles" aria-hidden="true" data-ui>
+        {["Backups", "Security updates", "Uptime monitoring"].map((n) => (
+          <div key={n}><span>{n}</span><i /></div>
+        ))}
+      </div>
+    ),
+  },
 ];
 
 function Tiles({ items }: { items: Tile[] }) {

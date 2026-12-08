@@ -7,7 +7,7 @@ export function Pricing() {
     <section className="paper" id="pricing">
       <div className="wrap">
         <div className="head">
-          <Split text="Clear prices. No surprises." />
+          <Split text="Website packages with clear prices." />
           <p className="lead" data-reveal style={d(4)}>Pick the closest package and add extras if you need them. Prices are in INR, exclusive of GST.</p>
         </div>
         <div className="price-grid">

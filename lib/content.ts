@@ -66,16 +66,16 @@ export const addons: [string, string][] = [
   ["Domain & hosting", "At cost · ~₹3–12k / year"],
 ];
 
-export const steps: [string, string][] = [
+export const steps: [string, string, string?][] = [
   ["Enquiry", "Tell us your business type, what the site must do, and a few sites you like."],
   ["Discovery call", "Free, 20–30 minutes. We confirm pages, features, content, budget and deadline."],
-  ["Quote and proposal", "Package, add-ons, timeline and total, within 24–48 hours. Valid for 15 days."],
-  ["Confirm and advance", "You approve the quote and pay 50% in advance. Work starts once it arrives."],
+  ["Quote and proposal", "Package, add-ons, timeline and total, within 24 hours. Valid for 15 days."],
+  ["Confirm and advance", "You approve the quote and pay 50% in advance. Work starts once it arrives.", "50% due now"],
   ["Content collection", "You send your logo, text, photos and domain or hosting details."],
   ["Design mock-up", "We share the homepage design for approval, with up to 2 rounds of changes."],
-  ["Development", "Every page is coded and made responsive, forms connected. You get a preview link and 30% is due."],
+  ["Development", "Every page is coded and made responsive, forms connected. You get a preview link and 30% is due.", "30% due"],
   ["Testing and review", "You check the site, with up to 2 rounds of corrections. We test speed, mobile and browsers."],
-  ["Launch and handover", "The final 20% is paid, the site goes live on your domain and you get credentials and a short how-to guide."],
+  ["Launch and handover", "The final 20% is paid, the site goes live on your domain and you get credentials and a short how-to guide.", "20% final payment"],
 ];
 
 export const faq: [string, string][] = [

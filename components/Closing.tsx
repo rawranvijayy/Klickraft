@@ -20,7 +20,7 @@ export function Cta() {
       <div className="grid" aria-hidden="true" />
       <div className="wrap">
         <Split as="h2" text="Let's put your business online." />
-        <p className="lead" data-reveal style={d(5)}>Book a free 20–30 minute discovery call and get a quote within 24–48 hours.</p>
+        <p className="lead" data-reveal style={d(5)}>Book a free 20–30 minute discovery call and get a quote within 24 hours.</p>
         <div className="cta" data-reveal style={d(6)}>
           <Link className="btn btn-lime" href="/contact">Get a free quote</Link>
         </div>

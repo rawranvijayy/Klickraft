@@ -1,14 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import WhatsApp from "@/components/WhatsApp";
+import { DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--display", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Klickraft — Look professional online",
-  description: "Klickraft gives Indian businesses a professional presence online: fixed prices, a clear nine-step process and a quote in 24–48 hours.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Website Development for Indian Businesses | Klickraft", template: "%s | Klickraft" },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE_NAME,
+    url: "/",
+    title: "Website Development for Indian Businesses | Klickraft",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: "Website Development for Indian Businesses | Klickraft", description: DESCRIPTION, images: ["/opengraph-image"] },
   icons: { icon: "/brand/favicon.svg", apple: "/brand/apple-touch-icon.png" },
 };
 
@@ -19,7 +33,7 @@ const JS_FLAG = "document.documentElement.classList.add('js')";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
       </head>
