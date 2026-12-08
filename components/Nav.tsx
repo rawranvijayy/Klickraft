@@ -14,7 +14,7 @@ export default function Nav() {
     <header className="nav">
       <div className="nav-in">
         <Link href="/" aria-label="Klickraft home">
-          <Image src="/brand/logo.svg" alt="Klickraft" width={113} height={30} priority unoptimized />
+          <Image src="/brand/logos/svg/klickraft-logo-horizontal-dark-bg.svg" alt="Klickraft" width={113} height={30} priority unoptimized />
         </Link>
         <nav className="links" aria-label="Main">
           {links.map(([label, href]) => (

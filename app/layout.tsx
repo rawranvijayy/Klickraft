@@ -23,7 +23,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image", title: "Website Development for Indian Businesses | Klickraft", description: DESCRIPTION, images: ["/opengraph-image"] },
-  icons: { icon: "/brand/favicon.svg", apple: "/brand/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/brand/favicon/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/brand/favicon/favicon-180.png",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0b1120", viewportFit: "cover" };

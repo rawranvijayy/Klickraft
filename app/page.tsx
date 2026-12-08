@@ -14,7 +14,7 @@ const business = {
   "@type": "ProfessionalService",
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/brand/apple-touch-icon.png`,
+  logo: `${SITE_URL}/brand/favicon/favicon-512.png`,
   image: `${SITE_URL}/opengraph-image`,
   description: DESCRIPTION,
   telephone: PHONE_E164,

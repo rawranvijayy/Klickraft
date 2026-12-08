@@ -6,7 +6,7 @@ import { Split, d } from "./Split";
 export function FooterBar() {
   return (
     <div className="foot-in">
-      <Image src="/brand/logo.svg" alt="Klickraft" width={97} height={26} unoptimized />
+      <Image src="/brand/logos/svg/klickraft-logo-horizontal-dark-bg.svg" alt="Klickraft" width={97} height={26} unoptimized />
       <p>All prices in INR, exclusive of GST.</p>
       <Link href="/contact">Contact</Link>
     </div>
