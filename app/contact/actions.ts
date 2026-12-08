@@ -2,6 +2,7 @@
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { packages } from "@/lib/content";
+import { createLimiter } from "@/lib/rate-limit";
 
 export type FormState = {
   ok: boolean;
@@ -14,17 +15,10 @@ const FROM = process.env.CONTACT_FROM || "Klickraft <onboarding@resend.dev>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PLANS = [...packages.map((p) => p.name), "Not sure yet"];
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 3;
+const MAX_SENDS_PER_WINDOW = 3;
 
-// ponytail: in-memory per-instance limiter; swap for Upstash/Redis if traffic or multiple instances matter
-const hits = new Map<string, number[]>();
-
-function isLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.set(ip, [...recent, now]);
-  return recent.length >= MAX_PER_WINDOW;
-}
+// Only messages that were actually delivered count, so typos, failures and retries never lock anyone out.
+const limiter = createLimiter(MAX_SENDS_PER_WINDOW, WINDOW_MS);
 
 const field = (fd: FormData, key: string, max: number): string =>
   String(fd.get(key) ?? "").trim().slice(0, max);
@@ -48,7 +42,11 @@ export async function sendContact(_prev: FormState, fd: FormData): Promise<FormS
   if (!PLANS.includes(values.plan)) values.plan = "Not sure yet";
 
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (isLimited(ip)) return fail("Too many requests. Please try again in a few minutes.");
+  const wait = limiter.retryAfter(ip);
+  if (wait > 0) {
+    const minutes = Math.ceil(wait / 60);
+    return fail(`You've already sent a few messages from this connection. Please try again in ${minutes} minute${minutes === 1 ? "" : "s"}, or message us on WhatsApp.`);
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -83,5 +81,6 @@ export async function sendContact(_prev: FormState, fd: FormData): Promise<FormS
     return fail("Couldn't send your message. Please try again.");
   }
 
+  limiter.record(ip);
   return { ok: true, message: "Thanks! Your message is on its way — we'll reply within 24 hours." };
 }
